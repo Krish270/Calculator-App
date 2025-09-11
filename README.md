@@ -26,11 +26,13 @@ All mathematical operations are implemented in a seperate file 'calculator_funct
 2. Clone or download this repository:
 
 git clone https://github.com/yourusername/calculator-app.git
+
 cd calculator-app
 
 (No external dependancies are required as Tkinter comes with standard Python)
 
 **GUI VERSION**
+
 Run this line on GitBash, WindowPowershell etc..
 
 python calculator_gui.py
