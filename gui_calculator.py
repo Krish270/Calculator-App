@@ -63,7 +63,7 @@ for (text,r,c) in buttons:
   b.grid(row=r, column=c)
 
 #Clear button
-tk.Button(root, text="C", command=clear, width=5, height=2).grid(row=4, column=3)
+tk.Button(root, text="C", command=clear, width=5, height=2).grid(row=5, column=0, columnspan=4)
 #Runs the GUI event loop
 root.mainloop()
 
