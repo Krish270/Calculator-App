@@ -1,15 +1,15 @@
-""" A simple command line calculator that uses calculator_functions.py
-This is a text based interface version of the calculator"""
+"""A simple command line calculator that uses calculator_functions.py
+This is a text-based interface version of the calculator"""
 
 import calculator_functions as calc
 
 def main():
-  """Run a loop for user to perform calculations via CLI"""
-  print("Simple CLI Calculator")
-  print("Operations: +, -, *, / (type q to quit)\n")
+    """Run a loop for user to perform calculations via CLI"""
+    print("Simple CLI Calculator")
+    print("Operations: +, -, *, / (type q to quit)\n")
 
-  while True:
-    choice = input("Enter operation (+ - * / or q): ").strip()
+    while True:
+        choice = input("Enter operation (+ - * / or q): ").strip()
         if choice == "q":
             print("Goodbye!")
             break
@@ -18,7 +18,7 @@ def main():
             x = float(input("Enter first number: "))
             y = float(input("Enter second number: "))
         except ValueError:
-            print("Invalid input! Please enter numbers only.")
+            print("Invalid input! Please enter numbers only.\n")
             continue
 
         if choice == "+":
@@ -30,7 +30,7 @@ def main():
         elif choice == "/":
             print("Result:", calc.divide(x, y))
         else:
-            print("Invalid operation!")
+            print("Invalid operation!\n")
 
 if __name__ == "__main__":
     main()
