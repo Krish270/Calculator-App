@@ -1,4 +1,4 @@
-#Simple Python Calculator
+# Simple Python Calculator
 
 A simple calculator project in Python that demonstrates **seperation of concerns**
 The calculator has **2 interfaces**
@@ -10,7 +10,7 @@ All mathematical operations are implemented in a seperate file 'calculator_funct
 
 ---
 
-##Features
+## Features
 
 - Supports basic arithmetic operations: **Addition (+), Subtraction (-), Multiplication (*), Division (/)**
 - Handles **decimal numbers** and **negative numbers**
@@ -25,7 +25,6 @@ All mathematical operations are implemented in a seperate file 'calculator_funct
 1. Make sure you have **Python3** installed.
 2. Clone or download this repository:
 
-'''bash
 git clone https://github.com/yourusername/calculator-app.git
 cd calculator-app
 
