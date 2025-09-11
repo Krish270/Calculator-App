@@ -34,7 +34,7 @@ def calculate():
         #Display the result  
         entry.delete(0, tk.END)
         entry.insert(tk.END, str(result))
-    except Exception: #Handles invalid input
+  except Exception: #Handles invalid input
         entry.delete(0, tk.END)
         entry.insert(tk.END, "Error")
 
