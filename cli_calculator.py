@@ -13,7 +13,7 @@ while True:
   if choice == "q":
       break
   x = float(input("Enter first number: "))
-  y = float("Enter second number: ")
+  y = float(input("Enter second number: "))
 
   if choice == "+":
     print("Result:", add(x,y))
