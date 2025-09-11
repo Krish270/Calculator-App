@@ -15,55 +15,46 @@ def calculate():
   """Evaluates the expression in the entry field. Uses functions from calculator_functions.py for math operations."""
   expression = entry.get()
   try:
-    if "+" in expression:
         # Detects operator and splits input into 2 numbers. 
-        x, y = expression.split("+")
-        result = calc.add(float(x), float(y))
-    elif "-" in expression:
-        x, y = expression.split("-")
-        result = calc.subtract(float(x), float(y))
-    elif "*" in expression:
-        x, y = expression.split("*")
-        result = calc.multiply(float(x), float(y))
-    elif "/" in expression:
-        x, y = expression.split("/")
-        result = calc.divide(float(x), float(y))
-    else:
-        result = "Error"
-          
-        #Display the result  
+        for op, func in {"+": calc.add, "-": calc.subtract, "*": calc.multiply, "/": calc.divide}.items():
+            if op in expression:
+                x, y = expression.split(op)
+                result = func(float(x), float(y))
+                break
+        else:
+            result = "Error"
         entry.delete(0, tk.END)
         entry.insert(tk.END, str(result))
-  except Exception: #Handles invalid input
+    except Exception:
         entry.delete(0, tk.END)
         entry.insert(tk.END, "Error")
-
+          
 #Start of GUI to create a main window
 root = tk.Tk()
 root.title("Calculator")
 
 #Entry field for input and results
 entry = tk.Entry(root, width=20, font=("Arial", 18))
-entry.grid(row=0, column=0, columnspan=4)
+entry.grid(row=0, column=0, columnspan=4, padx=5, pady=5)
 
 #Button layout (text, row, column)
 buttons = [
     ("7",1,0), ("8",1,1), ("9",1,2), ("/",1,3),
     ("4",2,0), ("5",2,1), ("6",2,2), ("*",2,3),
     ("1",3,0), ("2",3,1), ("3",3,2), ("-",3,3),
-    ("0",4,0), (".",4,1), ("=",4,2), ("+",4,3),
+    ("0",4,0), (".",4,1), ("=",4,2), ("+",4,3)
 ]
 
 #Create buttons and place them in grid
-for (text,r,c) in buttons:
+for (text, row, col) in buttons:
   if text == "=":
     b = tk.Button(root, text=text, command=calculate, width=5, height=2)
   else:
     b = tk.Button(root, text=text, command=lambda t=text: click(t), width=5, height=2)
-  b.grid(row=r, column=c)
+  b.grid(row=row, column=col, padx=3, pady=3)
 
 #Clear button
-tk.Button(root, text="C", command=clear, width=22, height=2).grid(row=5, column=0, columnspan=4)
+tk.Button(root, text="C", command=clear, width=22, height=2).grid(row=5, column=0, columnspan=4, padx=3, pady=3)
 #Runs the GUI event loop
 root.mainloop()
 
