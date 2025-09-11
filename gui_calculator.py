@@ -16,20 +16,20 @@ def calculate():
   expression = entry.get()
   try:
     if "+" in expression:
-            # Detects operator and splits input into 2 numbers. 
-            x, y = expression.split("+")
-            result = calc.add(float(x), float(y))
-        elif "-" in expression:
-            x, y = expression.split("-")
-            result = calc.subtract(float(x), float(y))
-        elif "*" in expression:
-            x, y = expression.split("*")
-            result = calc.multiply(float(x), float(y))
-        elif "/" in expression:
-            x, y = expression.split("/")
-            result = calc.divide(float(x), float(y))
-        else:
-            result = "Error"
+        # Detects operator and splits input into 2 numbers. 
+        x, y = expression.split("+")
+        result = calc.add(float(x), float(y))
+    elif "-" in expression:
+        x, y = expression.split("-")
+        result = calc.subtract(float(x), float(y))
+    elif "*" in expression:
+        x, y = expression.split("*")
+        result = calc.multiply(float(x), float(y))
+    elif "/" in expression:
+        x, y = expression.split("/")
+        result = calc.divide(float(x), float(y))
+    else:
+        result = "Error"
           
         #Display the result  
         entry.delete(0, tk.END)
