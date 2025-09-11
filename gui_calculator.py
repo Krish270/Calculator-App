@@ -32,7 +32,7 @@ for (text,r,c) in buttons:
   if text == "=":
     b = tk.Button(root, text=text, command=calculate, width=5, height=2)
   else:
-    b = tk.Button(root, text=text, command=lambda t=text: click(t), width=5, b.grid(row=r, column=c)
+    b = tk.Button(root, text=text, command=lambda t=text: click(t), width=5, b.grid(row=r, column=c))
 
 tk.Button(root, text="C", command=clear, width=5, height=2).grid(row=4, column=3)
 root.mainloop()
